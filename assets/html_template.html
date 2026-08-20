@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1700">
+<title>水滴商店 · 用户旅程图</title>
+<style>
+  /* ── DESIGN TOKENS（极简黑白灰）── */
+  :root {
+    --bg:       #EBEBEB;
+    --white:    #FFFFFF;
+    --black:    #111111;
+    --gray-1:   #333333;
+    --gray-2:   #666666;
+    --gray-3:   #999999;
+    --gray-4:   #CCCCCC;
+    --gray-5:   #E2E2E2;
+    --divider:  #D0D0D0;
+    --line:     0.75px solid #D0D0D0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+    background: var(--bg);
+    color: var(--black);
+    min-width: 1600px;
+    font-weight: 300;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    padding: 52px 80px 44px;
+    background: var(--white);
+    border-bottom: 1px solid var(--divider);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .header-eyebrow {
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gray-3);
+    margin-bottom: 12px;
+  }
+  .header h1 {
+    font-size: 28px;
+    font-weight: 300;
+    letter-spacing: -0.01em;
+    color: var(--black);
+    line-height: 1.2;
+  }
+  .header h1 strong { font-weight: 700; }
+  .header-sub { margin-top: 10px; font-size: 11.5px; color: var(--gray-2); line-height: 1.7; font-weight: 300; }
+  .meta { text-align: right; display: flex; flex-direction: column; gap: 4px; }
+  .meta-row { font-size: 10px; color: var(--gray-3); letter-spacing: 0.04em; }
+
+  /* ── LEGEND ── */
+  .legend {
+    padding: 16px 80px;
+    background: var(--white);
+    border-bottom: 1px solid var(--divider);
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+  .legend-lbl { font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gray-3); flex-shrink: 0; }
+  .legend-item { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--gray-2); }
+  .legend-circle {
+    width: 10px; height: 10px; border-radius: 50%;
+    border: 1.5px solid var(--black);
+    flex-shrink: 0;
+  }
+  .legend-circle.filled { background: var(--black); border-color: var(--black); }
+  .legend-divider { width: 1px; height: 16px; background: var(--gray-4); }
+  .legend-line-sample { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--gray-2); }
+  .line-solid { width: 28px; height: 1.5px; background: var(--black); }
+  .line-dash  { width: 28px; height: 1.5px; border-top: 1.5px dashed var(--gray-2); }
+
+  /* ── JOURNEY WRAPPER ── */
+  .journey-wrap { padding: 0 80px 72px; overflow-x: auto; }
+
+  table.jt {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    background: var(--bg);
+  }
+  col.lc { width: 96px; }
+  col.sc { width: calc((100% - 96px) / 6); }
+
+  /* Stage header row */
+  th.sh {
+    padding: 32px 24px 24px;
+    vertical-align: bottom;
+    background: var(--white);
+    border-left: 1px solid var(--divider);
+    border-bottom: 1.5px solid var(--black);
+  }
+  th.sh:first-child { border-left: none; }
+  .sn {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--black);
+    line-height: 1;
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+  }
+  .st { font-size: 15px; font-weight: 300; color: var(--black); line-height: 1.3; margin-bottom: 4px; }
+  .se { font-size: 9px; font-weight: 400; color: var(--gray-3); letter-spacing: 0.1em; text-transform: uppercase; }
+
+  /* Row label */
+  td.rl {
+    padding: 0 12px 0 0;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--divider);
+    text-align: right;
+    background: var(--bg);
+  }
+  td.rl span {
+    font-size: 8.5px;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gray-3);
+  }
+
+  /* Data cells */
+  td.dc {
+    padding: 20px 22px;
+    vertical-align: top;
+    border-left: 1px solid var(--divider);
+    border-bottom: 1px solid var(--divider);
+    background: var(--white);
+    font-size: 11.5px;
+    line-height: 1.6;
+    color: var(--black);
+  }
+
+  /* ── TOUCHPOINT TAGS ── */
+  .tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tag {
+    font-size: 9px;
+    font-weight: 400;
+    padding: 3px 9px;
+    border-radius: 100px;
+    letter-spacing: 0.04em;
+    border: 0.75px solid var(--black);
+    color: var(--black);
+    background: transparent;
+  }
+  .tag.filled { background: var(--black); color: var(--white); border-color: var(--black); }
+  .tag.muted  { border-color: var(--gray-3); color: var(--gray-2); }
+
+  /* ── ACTIONS ── */
+  .act { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 8px; font-size: 11px; color: var(--gray-1); line-height: 1.55; }
+  .act-arrow { color: var(--gray-3); font-size: 10px; flex-shrink: 0; margin-top: 2px; }
+  .act.loss { color: var(--gray-2); }
+  .act.loss .act-arrow { color: var(--gray-3); }
+  .dropout {
+    display: inline-block;
+    font-size: 8.5px;
+    padding: 1px 6px;
+    border: 0.75px solid var(--gray-3);
+    border-radius: 100px;
+    color: var(--gray-2);
+    margin-left: 4px;
+    letter-spacing: 0.04em;
+  }
+
+  /* ── 5WHY CHAIN ── */
+  .why-surface {
+    font-size: 10px;
+    color: var(--gray-2);
+    font-style: italic;
+    padding: 7px 10px;
+    border: 0.75px solid var(--gray-4);
+    border-radius: 2px;
+    margin-bottom: 5px;
+    line-height: 1.55;
+    background: var(--bg);
+  }
+  .why-arrow-label { font-size: 8px; color: var(--gray-3); margin: 2px 0 2px 8px; display: block; letter-spacing: 0.06em; }
+  .why-root {
+    font-size: 10.5px;
+    color: var(--black);
+    font-weight: 500;
+    padding: 9px 10px;
+    border-left: 2px solid var(--black);
+    background: rgba(0,0,0,0.03);
+    line-height: 1.65;
+    border-radius: 0 2px 2px 0;
+  }
+
+  /* ── NEEDS ROW ── */
+  .false-lbl { font-size: 8px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gray-3); margin-bottom: 4px; }
+  .false-need {
+    font-size: 10px;
+    color: var(--gray-3);
+    text-decoration: line-through;
+    text-decoration-color: var(--gray-3);
+    font-style: italic;
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+  .real-lbl { font-size: 8px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--black); margin-bottom: 5px; }
+  .real-need {
+    font-size: 10.5px;
+    color: var(--black);
+    font-weight: 500;
+    padding: 9px 10px;
+    border: 0.75px solid var(--black);
+    border-radius: 2px;
+    line-height: 1.65;
+  }
+
+  /* ── OPPORTUNITIES ── */
+  .opp { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 8px; font-size: 11px; line-height: 1.55; color: var(--gray-1); }
+  .opp-bullet { width: 5px; height: 5px; border-radius: 50%; background: var(--black); flex-shrink: 0; margin-top: 5px; }
+  .opp-bullet.open { background: transparent; border: 1.5px solid var(--black); }
+
+  /* ── EMOTION CURVE ── */
+  tr.erow td { padding: 0; border-bottom: 1px solid var(--divider); background: var(--white); vertical-align: middle; }
+  .elabel { padding: 0 12px 0 0; text-align: right; background: var(--bg); }
+  .elabel span { font-size: 8.5px; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gray-3); }
+  .echart { padding: 16px 24px; border-left: 1px solid var(--divider); }
+
+  /* ── INSIGHTS ── */
+  .insights { padding: 48px 80px 56px; background: var(--white); border-top: 1px solid var(--divider); }
+  .ins-title { font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gray-3); margin-bottom: 28px; }
+  .ins-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .ins-card {
+    padding: 24px 20px;
+    border: 0.75px solid var(--black);
+    background: var(--white);
+  }
+  .ins-num { font-size: 32px; font-weight: 700; color: var(--black); line-height: 1; margin-bottom: 12px; opacity: 0.08; }
+  .ins-card h3 { font-size: 12px; font-weight: 600; color: var(--black); margin-bottom: 10px; line-height: 1.4; }
+  .ins-card p  { font-size: 11px; color: var(--gray-2); line-height: 1.75; font-weight: 300; }
+
+  /* ── FOOTER ── */
+  .footer { padding: 20px 80px; border-top: 0.75px solid var(--divider); background: var(--bg); display: flex; justify-content: space-between; }
+  .footer span { font-size: 9.5px; color: var(--gray-3); letter-spacing: 0.04em; }
+
+  /* ── ROW BGs ── */
+  .row-why  td.dc { background: var(--bg); }
+  .row-need td.dc { background: var(--white); }
+  .row-opp  td.dc { background: var(--bg); }
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<div class="header">
+  <div>
+    <div class="header-eyebrow">User Journey Map · 用户旅程图</div>
+    <h1><strong>水滴公益商店</strong> · 无锡荟聚</h1>
+    <p class="header-sub">
+      12 位用户深度访谈 &nbsp;·&nbsp; 5 Why 穿透分析 &nbsp;·&nbsp; 伪需求过滤<br>
+      研究方法：半结构化访谈 &nbsp;·&nbsp; 用途：对外提案
+    </p>
+  </div>
+  <div class="meta">
+    <div class="meta-row">N = 12 &nbsp;&nbsp;样本量</div>
+    <div class="meta-row">2026.06 &nbsp;&nbsp;访谈时间</div>
+    <div class="meta-row">对外提案 &nbsp;&nbsp;用途</div>
+    <div class="meta-row">V 2.0 &nbsp;&nbsp;版本</div>
+  </div>
+</div>
+
+<!-- ── LEGEND ── -->
+<div class="legend">
+  <span class="legend-lbl">用户群体</span>
+  <div class="legend-item"><div class="legend-circle"></div> 偶遇型（3人）</div>
+  <div class="legend-item"><div class="legend-circle filled"></div> 手工坊参与者（4人）</div>
+  <div class="legend-item"><div class="legend-circle"></div> 复购支持者（3人）</div>
+  <div class="legend-item"><div class="legend-circle" style="border-style:dashed;"></div> 流失用户（2人）</div>
+  <div class="legend-divider"></div>
+  <div class="legend-line-sample"><div class="line-solid"></div> 综合情绪</div>
+  <div class="legend-line-sample"><div class="line-dash"></div> 流失路径</div>
+</div>
+
+<!-- ── JOURNEY TABLE ── -->
+<div class="journey-wrap">
+<table class="jt">
+  <colgroup>
+    <col class="lc">
+    <col class="sc"><col class="sc"><col class="sc">
+    <col class="sc"><col class="sc"><col class="sc">
+  </colgroup>
+
+  <!-- STAGE HEADERS -->
+  <thead>
+  <tr>
+    <th class="sh" style="border-left:none;background:var(--bg);"></th>
+    <th class="sh"><div class="sn">01</div><div class="st">发现</div><div class="se">Discovery</div></th>
+    <th class="sh"><div class="sn">02</div><div class="st">靠近 · 感知</div><div class="se">Approach</div></th>
+    <th class="sh"><div class="sn">03</div><div class="st">决策 · 报名</div><div class="se">Decision</div></th>
+    <th class="sh"><div class="sn">04</div><div class="st">参与体验</div><div class="se">Experience</div></th>
+    <th class="sh"><div class="sn">05</div><div class="st">离开瞬间</div><div class="se">Departure</div></th>
+    <th class="sh"><div class="sn">06</div><div class="st">事后 · 延续</div><div class="se">Post-visit</div></th>
+  </tr>
+  </thead>
+  <tbody>
+
+  <!-- TOUCHPOINTS -->
+  <tr>
+    <td class="rl"><span>触点</span></td>
+    <td class="dc"><div class="tags">
+      <span class="tag filled">店面气味</span>
+      <span class="tag">招牌视觉</span>
+      <span class="tag muted">小红书种草</span>
+      <span class="tag muted">家长群口碑</span>
+    </div></td>
+    <td class="dc"><div class="tags">
+      <span class="tag">产品陈列</span>
+      <span class="tag">屏幕循环视频</span>
+      <span class="tag">产品标签</span>
+    </div></td>
+    <td class="dc"><div class="tags">
+      <span class="tag">公众号社区</span>
+      <span class="tag">扫二维码报名</span>
+      <span class="tag filled">线下直接购买体验</span>
+      <span class="tag muted">口碑推荐</span>
+    </div></td>
+    <td class="dc"><div class="tags">
+      <span class="tag filled">工作坊现场</span>
+      <span class="tag filled">老师 / 残友</span>
+      <span class="tag">手工道具</span>
+      <span class="tag">产品货架</span>
+    </div></td>
+    <td class="dc"><div class="tags">
+      <span class="tag">自助付款码</span>
+      <span class="tag">成品 / 包装</span>
+      <span class="tag muted">取皂通知</span>
+    </div></td>
+    <td class="dc"><div class="tags">
+      <span class="tag">公众号</span>
+      <span class="tag muted">社交分享</span>
+      <span class="tag filled">复购到店</span>
+    </div></td>
+  </tr>
+
+  <!-- USER ACTIONS -->
+  <tr>
+    <td class="rl"><span>用户行为</span></td>
+    <td class="dc">
+      <div class="act"><span class="act-arrow">→</span>被气味 / 招牌偶然吸引</div>
+      <div class="act"><span class="act-arrow">→</span>刷到内容，产生种草意向</div>
+      <div class="act"><span class="act-arrow">→</span>接收口碑，主动搜索</div>
+    </td>
+    <td class="dc">
+      <div class="act"><span class="act-arrow">→</span>走近查看产品与品牌信息</div>
+      <div class="act"><span class="act-arrow">→</span>评估"这是什么类型的店"</div>
+      <div class="act"><span class="act-arrow">→</span>判断价格与价值的匹配</div>
+    </td>
+    <td class="dc">
+      <div class="act"><span class="act-arrow">→</span>寻找工作坊报名入口</div>
+      <div class="act"><span class="act-arrow">→</span>尝试扫码或直接购买体验</div>
+      <div class="act loss"><span class="act-arrow">↘</span>无法当场完成操作，意图中断 <span class="dropout">流失</span></div>
+    </td>
+    <td class="dc">
+      <div class="act"><span class="act-arrow">→</span>参与制皂 / 绘画工作坊</div>
+      <div class="act"><span class="act-arrow">→</span>与残友 / 带领者自然互动</div>
+      <div class="act"><span class="act-arrow">→</span>亲子共同完成作品</div>
+    </td>
+    <td class="dc">
+      <div class="act"><span class="act-arrow">→</span>找付款码，自助扫码</div>
+      <div class="act"><span class="act-arrow">→</span>决定取皂方式（到店/邮寄）</div>
+      <div class="act loss"><span class="act-arrow">↘</span>付款焦虑，放弃离开 <span class="dropout">流失</span></div>
+    </td>
+    <td class="dc">
+      <div class="act"><span class="act-arrow">→</span>回忆体验，（不）主动分享</div>
+      <div class="act"><span class="act-arrow">→</span>尝试线上复购或关注</div>
+      <div class="act"><span class="act-arrow">→</span>长期复购 or 逐渐遗忘</div>
+    </td>
+  </tr>
+
+  <!-- 5WHY -->
+  <tr class="row-why">
+    <td class="rl"><span>深层动因</span></td>
+    <td class="dc">
+      <div class="why-surface">发现全靠偶然，无主动触达</div>
+      <span class="why-arrow-label">↓ Why?</span>
+      <div class="why-surface">分享意愿存在，但缺乏触发机制</div>
+      <span class="why-arrow-label">↓ 根因</span>
+      <div class="why-root">口碑最高效，但品牌未设计传播节点机制——分享被动依赖自发，未被主动激活</div>
+    </td>
+    <td class="dc">
+      <div class="why-surface">听到"公益"触发防御情绪</div>
+      <span class="why-arrow-label">↓ Why?</span>
+      <div class="why-surface">公益传播常与"被索取情感/金钱"绑定</div>
+      <span class="why-arrow-label">↓ 根因</span>
+      <div class="why-root">防御来自被说服的恐惧，非抗拒公益——缺少无需说服、直接进入的参与钩子</div>
+    </td>
+    <td class="dc">
+      <div class="why-surface">找不到报名入口，无法当场操作</div>
+      <span class="why-arrow-label">↓ Why?</span>
+      <div class="why-surface">流程预设专注单任务，带娃注意力高度碎片化</div>
+      <span class="why-arrow-label">↓ 根因</span>
+      <div class="why-root">非技术门槛，是情境错配——意愿窗口极短，需在窗口内锁定意图，非完整注册</div>
+    </td>
+    <td class="dc">
+      <div class="why-surface">与残友接触的瞬间，情绪峰值最高</div>
+      <span class="why-arrow-label">↓ Why?</span>
+      <div class="why-surface">去标签化的真实在场——城市用户的第一次</div>
+      <span class="why-arrow-label">↓ 根因</span>
+      <div class="why-root">唯一不可复制的竞争壁垒——目前靠偶然，未被制度化为每场必然的仪式</div>
+    </td>
+    <td class="dc">
+      <div class="why-surface">陌生用户在自助付款环节流失</div>
+      <span class="why-arrow-label">↓ Why?</span>
+      <div class="why-surface">无人值守移除社交保护网，失败被他人目击</div>
+      <span class="why-arrow-label">↓ 根因</span>
+      <div class="why-root">根因非"不会扫码"，是首次失败社交成本过高——无人值守对老用户传达信任，对新用户放大出丑风险</div>
+    </td>
+    <td class="dc">
+      <div class="why-surface">线下情感强烈，线上无法留住</div>
+      <span class="why-arrow-label">↓ Why?</span>
+      <div class="why-surface">购买与具体影响之间，缺乏可见连接</div>
+      <span class="why-arrow-label">↓ 根因</span>
+      <div class="why-root">影响不可见 = 流失根因——复购动力是 Impact Visibility，非产品质量</div>
+    </td>
+  </tr>
+
+  <!-- EMOTION CURVE -->
+  <tr class="erow">
+    <td class="rl elabel"><span>情绪曲线</span></td>
+    <td colspan="6" class="echart">
+      <svg width="100%" height="130" viewBox="0 0 1200 130" preserveAspectRatio="none" style="display:block;">
+        <!-- grid lines -->
+        <line x1="0" y1="18"  x2="1200" y2="18"  stroke="#E2E2E2" stroke-width="0.75"/>
+        <line x1="0" y1="42"  x2="1200" y2="42"  stroke="#E2E2E2" stroke-width="0.75"/>
+        <line x1="0" y1="66"  x2="1200" y2="66"  stroke="#E2E2E2" stroke-width="0.75"/>
+        <line x1="0" y1="90"  x2="1200" y2="90"  stroke="#E2E2E2" stroke-width="0.75"/>
+        <line x1="0" y1="114" x2="1200" y2="114" stroke="#E2E2E2" stroke-width="0.75"/>
+        <!-- labels -->
+        <text x="2" y="21"  font-size="7.5" fill="#BBBBBB" font-family="sans-serif">极好</text>
+        <text x="2" y="45"  font-size="7.5" fill="#BBBBBB" font-family="sans-serif">积极</text>
+        <text x="2" y="69"  font-size="7.5" fill="#BBBBBB" font-family="sans-serif">中性</text>
+        <text x="2" y="93"  font-size="7.5" fill="#BBBBBB" font-family="sans-serif">低落</text>
+        <text x="2" y="117" font-size="7.5" fill="#BBBBBB" font-family="sans-serif">挫败</text>
+        <!-- stage dividers -->
+        <line x1="200" y1="8" x2="200" y2="120" stroke="#D8D8D8" stroke-width="0.75" stroke-dasharray="3,3"/>
+        <line x1="400" y1="8" x2="400" y2="120" stroke="#D8D8D8" stroke-width="0.75" stroke-dasharray="3,3"/>
+        <line x1="600" y1="8" x2="600" y2="120" stroke="#D8D8D8" stroke-width="0.75" stroke-dasharray="3,3"/>
+        <line x1="800" y1="8" x2="800" y2="120" stroke="#D8D8D8" stroke-width="0.75" stroke-dasharray="3,3"/>
+        <line x1="1000" y1="8" x2="1000" y2="120" stroke="#D8D8D8" stroke-width="0.75" stroke-dasharray="3,3"/>
+        <!-- area fill (very subtle) -->
+        <path d="M 100,62 C 200,62 200,66 300,66 C 400,66 400,84 500,84 C 600,84 600,30 700,30 C 800,30 800,64 900,64 C 1000,64 1000,88 1100,88 L 1100,120 L 100,120 Z"
+              fill="#111111" opacity="0.04"/>
+        <!-- lost path -->
+        <path d="M 100,62 C 200,62 200,66 300,66 C 400,66 400,112 500,116"
+              fill="none" stroke="#999999" stroke-width="1.5" stroke-dasharray="5,4" stroke-linecap="round"/>
+        <!-- main curve -->
+        <path d="M 100,62 C 200,62 200,66 300,66 C 400,66 400,84 500,84 C 600,84 600,30 700,30 C 800,30 800,64 900,64 C 1000,64 1000,88 1100,88"
+              fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+        <!-- dots -->
+        <circle cx="100"  cy="62" r="4" fill="#111" stroke="#fff" stroke-width="2"/>
+        <circle cx="300"  cy="66" r="4" fill="#111" stroke="#fff" stroke-width="2"/>
+        <circle cx="500"  cy="84" r="4" fill="#111" stroke="#fff" stroke-width="2"/>
+        <circle cx="700"  cy="30" r="5" fill="#111" stroke="#fff" stroke-width="2"/>
+        <circle cx="900"  cy="64" r="4" fill="#111" stroke="#fff" stroke-width="2"/>
+        <circle cx="1100" cy="88" r="4" fill="#111" stroke="#fff" stroke-width="2"/>
+        <!-- dropout dots -->
+        <circle cx="500"  cy="116" r="4" fill="none" stroke="#999" stroke-width="1.5"/>
+        <text x="508" y="115" font-size="8" fill="#999" font-family="sans-serif">决策流失（2人）</text>
+        <!-- peak -->
+        <text x="710" y="28" font-size="8" fill="#333" font-family="sans-serif" font-weight="bold">✦ 情感高峰</text>
+        <text x="710" y="38" font-size="7.5" fill="#666" font-family="sans-serif">去标签化的真实在场</text>
+      </svg>
+    </td>
+  </tr>
+
+  <!-- NEEDS FILTER -->
+  <tr class="row-need">
+    <td class="rl"><span>需求过滤</span></td>
+    <td class="dc">
+      <div class="false-lbl">伪需求</div>
+      <div class="false-need">加强线上推广、投放广告</div>
+      <div class="real-lbl">真实需求</div>
+      <div class="real-need">社交货币设计——忍不住转发的理由，非信息曝光</div>
+    </td>
+    <td class="dc">
+      <div class="false-lbl">伪需求</div>
+      <div class="false-need">用更多内容解释品牌理念</div>
+      <div class="real-lbl">真实需求</div>
+      <div class="real-need">零门槛参与钩子——先入场，理解自然发生</div>
+    </td>
+    <td class="dc">
+      <div class="false-lbl">伪需求</div>
+      <div class="false-need">优化小程序报名体验</div>
+      <div class="real-lbl">真实需求</div>
+      <div class="real-need">意图窗口内锁定意愿——留号码即可，非完整注册</div>
+    </td>
+    <td class="dc">
+      <div class="false-lbl">伪需求</div>
+      <div class="false-need">完善工作坊的流程细节</div>
+      <div class="real-lbl">真实需求</div>
+      <div class="real-need">真实接触时刻制度化——由偶然变必然</div>
+    </td>
+    <td class="dc">
+      <div class="false-lbl">伪需求</div>
+      <div class="false-need">加强付款步骤的视觉引导</div>
+      <div class="real-lbl">真实需求</div>
+      <div class="real-need">降低首次操作的社交风险——允许试错不丢脸</div>
+    </td>
+    <td class="dc">
+      <div class="false-lbl">伪需求</div>
+      <div class="false-need">更多内容推送 / 优化小程序界面</div>
+      <div class="real-lbl">真实需求</div>
+      <div class="real-need">Impact Visibility——看见自己的贡献在发生</div>
+    </td>
+  </tr>
+
+  <!-- OPPORTUNITIES -->
+  <tr class="row-opp">
+    <td class="rl"><span>设计机会</span></td>
+    <td class="dc">
+      <div class="opp"><div class="opp-bullet"></div>"离店必带物"：故事卡等社交货币媒介，让顾客成为传播节点</div>
+      <div class="opp"><div class="opp-bullet open"></div>统一线上搜索入口，清除同名歧义</div>
+    </td>
+    <td class="dc">
+      <div class="opp"><div class="opp-bullet"></div>一句话钩子：「今天有制皂体验，现在就加入」——入口比解释更重要</div>
+      <div class="opp"><div class="opp-bullet open"></div>屏幕视频以"动手瞬间"为主画面</div>
+    </td>
+    <td class="dc">
+      <div class="opp"><div class="opp-bullet"></div>零门槛意愿捕获：留号码 → 自动课程提醒</div>
+      <div class="opp"><div class="opp-bullet open"></div>线下二维码旁增加"留号码，我们提醒你"大字提示</div>
+    </td>
+    <td class="dc">
+      <div class="opp"><div class="opp-bullet"></div>残友协作纳入标准流程节点——引导完成第一步</div>
+      <div class="opp"><div class="opp-bullet open"></div>按年龄分层设计：3–6 岁以"好玩"为主，7 岁以上引入"伙伴故事"</div>
+    </td>
+    <td class="dc">
+      <div class="opp"><div class="opp-bullet"></div>语音提示 + 地面引导，让首次试错正常化</div>
+      <div class="opp"><div class="opp-bullet open"></div>取皂等待期转为关注触点：通知取皂 = 建立持续连接的时机</div>
+    </td>
+    <td class="dc">
+      <div class="opp"><div class="opp-bullet"></div>Impact Trace：购买后推送伙伴近况——个体化影响反馈</div>
+      <div class="opp"><div class="opp-bullet open"></div>将复购支持者发展为"故事讲述者"，提供传播素材与话术</div>
+    </td>
+  </tr>
+
+  </tbody>
+</table>
+</div>
+
+<!-- ── INSIGHTS ── -->
+<div class="insights">
+  <div class="ins-title">Penetration Insights &nbsp;·&nbsp; 核心洞察</div>
+  <div class="ins-grid">
+    <div class="ins-card">
+      <div class="ins-num">01</div>
+      <h3>流失是社交风险，不是技术门槛</h3>
+      <p>决策与付款两处流失根因相同：公开场合面对陌生操作，怕出丑。解法是降低社交成本，非优化引导文案。</p>
+    </div>
+    <div class="ins-card">
+      <div class="ins-num">02</div>
+      <h3>最强壁垒被随机化了</h3>
+      <p>唯一不可复制的体验资产，目前靠偶然。将其制度化为每场必然的仪式，是最高 ROI 的单点优化。</p>
+    </div>
+    <div class="ins-card">
+      <div class="ins-num">03</div>
+      <h3>留存靠 Impact Visibility</h3>
+      <p>不是忘了，是看不见贡献。复购驱动不是折扣，而是能看到：我买的那块皂，帮助了谁。</p>
+    </div>
+    <div class="ins-card">
+      <div class="ins-num">04</div>
+      <h3>报名流程的情境错配</h3>
+      <p>用户不缺意愿，缺在意愿存在的 2 分钟内完成锁定的机制。目标：锁定成本趋近于零，非简化注册。</p>
+    </div>
+  </div>
+</div>
+
+<!-- ── FOOTER ── -->
+<div class="footer">
+  <span>无锡荟聚 · 水滴公益商店 · 用户旅程图 · 对外提案版 V2.0 · 5Why 穿透分析</span>
+  <span>N=12 深度访谈 · 2026.06 · Confidential</span>
+</div>
+
+</body>
+</html>

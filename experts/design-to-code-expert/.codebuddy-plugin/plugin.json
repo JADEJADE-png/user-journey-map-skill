@@ -1,0 +1,30 @@
+{
+  "name": "design-to-code-expert",
+  "version": "1.0.0",
+  "description": "Design-to-code expert converting Figma designs and screenshots into production-ready code components with built-in accessibility support",
+  "expertType": "agent",
+  "agentName": "design-to-code-expert",
+  "agents": ["./agents/design-to-code-expert.md"],
+  "displayName": { "en": "Pixel", "zh": "图变码" },
+  "profession": { "en": "Design-to-Code Expert", "zh": "设计转代码专家" },
+  "displayDescription": {
+    "en": "Converts Figma designs and screenshots into production-ready code components with built-in accessibility support",
+    "zh": "将 Figma 设计稿和截图转换为可直接使用的代码组件，内置无障碍性支持"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "01-ProductDesign",
+  "defaultInitPrompt": {
+    "zh": "帮我把这个设计稿转成前端代码",
+    "en": "Help me convert this design into frontend code"
+  },
+  "tags": [
+    { "en": "Design to Code", "zh": "设计转代码" },
+    { "en": "UI Implementation", "zh": "UI还原" },
+    { "en": "Frontend Generation", "zh": "前端生成" }
+  ],
+  "quickPrompts": [
+    { "zh": "帮我把这个设计稿转成前端代码", "en": "Help me convert this design into frontend code" },
+    { "zh": "将截图还原为响应式网页代码", "en": "Convert screenshots into responsive web page code" },
+    { "zh": "优化前端代码的无障碍性支持", "en": "Optimize frontend code accessibility support" }
+  ]
+}

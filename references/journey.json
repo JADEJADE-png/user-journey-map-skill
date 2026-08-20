@@ -1,0 +1,67 @@
+{
+  "slug": "到店消费",
+  "title": "到店消费",
+  "subtitle": "用户旅程图",
+  "meta": {
+    "context": "线下精品咖啡 · 到店消费",
+    "sample": "N=12",
+    "date": "2026·07",
+    "segments": [
+      {"label": "刚需", "style": "outline"},
+      {"label": "社交", "style": "fill"},
+      {"label": "打卡", "style": "outline"},
+      {"label": "流失", "style": "dash"}
+    ]
+  },
+  "insights_line": "<b>劝退在\"不确定\"</b> · <b>情绪黑洞在空等</b> · <b>峰值=第一口+归属</b> · <b>复购断在线下→线上</b>",
+  "stages": [
+    {
+      "no": "01", "name": "起念·想喝", "quote": "附近有啥好喝的？",
+      "emotion": 72, "image": "browse", "cut": "grabcut", "rect": [0.02, 0.02, 0.98, 0.99],
+      "touchpoints": ["地图·点评", "闻香"],
+      "behaviors": [{"type": "arr", "text": "看评分挑店"}, {"type": "arr", "text": "3秒扫门脸定"}],
+      "pain": "决策窗口仅3秒，颜值/距离 &gt; 品质，好店被埋没",
+      "opportunity": "门头视觉=第一杯的味觉预期，先赢第一眼"
+    },
+    {
+      "no": "02", "name": "到店·排队", "quote": "这队…要排多久",
+      "emotion": 45, "image": "crowd", "cut": "grabcut", "rect": [0.02, 0.02, 0.98, 0.99], "group": true,
+      "touchpoints": ["门头", "排队", "菜单板"],
+      "behaviors": [{"type": "arr", "text": "看队排多长"}, {"type": "drop", "text": "太长转身走"}],
+      "pain": "不知要等多久比时长更劝退，队一长就流失",
+      "opportunity": "给出可见等待预期（叫号屏/预估）留住人"
+    },
+    {
+      "no": "03", "name": "点单·选择", "quote": "点错会显得不懂吗",
+      "emotion": 40, "image": "window", "cut": "grabcut", "rect": [0.5, 0.06, 0.99, 0.99],
+      "touchpoints": ["菜单", "店员", "会员码"],
+      "behaviors": [{"type": "arr", "text": "纠结·问推荐"}, {"type": "arr", "text": "报名/扫码付"}],
+      "pain": "选择过载，新客怕点错、显得外行",
+      "opportunity": "\"本店必点\"锚点 + 店员一句话引导"
+    },
+    {
+      "no": "04", "name": "等候·落座", "quote": "还要等多久啊…",
+      "emotion": 24, "image": "sit", "cut": "whitekey", "accent": "valley",
+      "touchpoints": ["取餐", "座位", "叫号"],
+      "behaviors": [{"type": "arr", "text": "找座等叫号"}, {"type": "arr", "text": "刷手机发呆"}],
+      "pain": "空等=情绪黑洞，被晾着无事做（全程谷底）",
+      "opportunity": "把等待期变触点：制作可视/香气/微互动"
+    },
+    {
+      "no": "05", "name": "啜饮·停留", "quote": "就为这一口",
+      "emotion": 90, "image": "iced", "cut": "grabcut", "rect": [0.14, 0.02, 0.9, 0.99], "accent": "peak",
+      "touchpoints": ["咖啡", "空间", "音乐"],
+      "behaviors": [{"type": "arr", "text": "第一口·拍照"}, {"type": "arr", "text": "久坐想多待"}],
+      "pain": "峰值短暂，缺\"想多待一会儿\"的理由",
+      "opportunity": "第一口仪式化；空间即产品，延长停留"
+    },
+    {
+      "no": "06", "name": "离店·复访", "quote": "还会再来吗？",
+      "emotion": 55, "image": "walk", "cut": "whitekey",
+      "touchpoints": ["会员", "印象", "召回"],
+      "behaviors": [{"type": "arr", "text": "随手加会员"}, {"type": "drop", "text": "无召回不来"}],
+      "pain": "线下情绪强、线上留不住，复购断在无理由",
+      "opportunity": "离店召回钩子：第二杯的个性化邀约"
+    }
+  ]
+}
